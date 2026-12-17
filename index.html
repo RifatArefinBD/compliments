@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For My Love, Ruhi — A Compliment in 143 Languages</title>
+<meta name="description" content="A little flower, with endless love. A glowing tulip made for Ruhi, carrying love in 143 languages.">
+<meta name="theme-color" content="#080308">
+<meta property="og:type" content="website">
+<!-- Replace YOUR-DOMAIN with your real public domain after hosting. -->
+<meta property="og:url" content="https://YOUR-DOMAIN/">
+<meta property="og:title" content="For My Love, Ruhi">
+<meta property="og:description" content="A little flower, with endless love. A glowing tulip carrying love in 143 languages.">
+<meta property="og:image" content="https://YOUR-DOMAIN/ruhi-tulip-preview.jpg">
+<meta property="og:image:alt" content="A glowing pink tulip beneath the words For My Love, Ruhi">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1734">
+<meta property="og:image:height" content="907">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="For My Love, Ruhi">
+<meta name="twitter:description" content="A little flower, with endless love.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN/ruhi-tulip-preview.jpg">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
+  canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  canvas:active{cursor:grabbing}
+  #hint{position:fixed;left:0;right:0;bottom:max(env(safe-area-inset-bottom),10px);text-align:center;
+    color:rgba(255,255,255,.45);font:12px/1.2 system-ui,sans-serif;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">scroll or pinch to zoom, drag to move, double-click to reset</div>
+<script>
+(function(){
+"use strict";
+var LANGS=["I love you","Te amo","Je t'aime","Ich liebe dich","Ti amo","Eu te amo","Ik hou van je","Jag älskar dig","Jeg elsker deg","Jeg elsker dig",
+"Minä rakastan sinua","Ég elska þig","Kocham cię","Miluji tě","Ľúbim ťa","Szeretlek","Te iubesc","Volim te","Ljubim te","Люблю тебя",
+"Я тебе кохаю","Обичам те","Те сакам","Mən səni sevirəm","Seni seviyorum","Σ' αγαπώ","Mi amas vin","Te quiero","T'estimo","Te quero",
+"Maite zaitut","Tá grá agam duit","Rwy'n dy garu di","Tha gaol agam ort","Ma armastan sind","Es tevi mīlu","Aš tave myliu","Të dua","Inħobbok","Ek is lief vir jou",
+"Ndiyakuthanda","Ngiyakuthanda","Nakupenda","Ndinokuda","Ina son ka","Mo nifẹ rẹ","A hụrụ m gị n'anya","እወድሻለሁ","Waan ku jecelahay","Mahal kita",
+"Aku cinta kamu","Saya cintakan awak","Anh yêu em","ฉันรักเธอ","ຂ້ອຍຮັກເຈົ້າ","ខ្ញុំស្រលាញ់អ្នក","ကျွန်တော် မင်းကို ချစ်တယ်","我爱你","我愛你","愛してる",
+"사랑해","Би чамд хайртай","मैं तुमसे प्यार करता हूँ","আমি তোমাকে ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","నేను నిన్ను ప్రేమిస్తున్నాను","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","હું તને પ્રેમ કરું છું","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+"मी तुझ्यावर प्रेम करतो","ମୁଁ ତୁମକୁ ଭଲ ପାଏ","මම ඔයාට ආදරෙයි","म तिमीलाई माया गर्छु","میں تم سے پیار کرتا ہوں","دوستت دارم","أحبك","אני אוהב אותך","Ez ji te hez dikim","Мен сені сүйемін",
+"Men seni sevaman","Мен сени сүйөм","Ман туро дўст медорам","მიყვარხარ","Ես քեզ սիրում եմ","Ka aroha ahau ki a koe","Aloha wau iā ʻoe","Ou te alofa ia te oe","Ke a go rata","Mwen renmen w",
+"Mi stima bo","Amo te","Ech hunn dech gär","Ich han di gärn","A luve ye","Ik hâld fan dy","Eg elski teg","Karout a ran ac'hanout","Ti tengu caru","Ti vogghiu beni",
+"T'aimi","Te voio ben","Я цябе кахаю","Мин сине яратам","Men seni söýýärin","مەن سېنى ياخشى كۆرىمەن","ང་ཁྱོད་ལ་དགའ་པོ་ཡོད།","زه تا سره مینه کوم","مان توکي پيار ڪريان ٿو","মই তোমাক ভাল পাওঁ",
+"Gihigugma tika","Ay-ayatenka","Aku tresna karo kowe","Abdi bogoh ka anjeun","Tiako ianao","Ndimakukonda","Ndagukunda","Nalingi yo","Dama la bëgg","Me dɔ wo",
+"Sin jaalladha","Kuv hlub koj","Munayqim","Rohayhu","Nimitztlazohtla","Ayóo'ánííníshní","Ua here au ia oe","ʻOku ou ʻofa ʻiate koe","Au domoni iko","איך האב דיך ליב",
+"Te kero","qamuSHa'","mi olin e sina","Io te ama","Gi melin","Oel ngati kameie","Asavakkit","Mun ráhkistan du","Mi laikim yu","Mi lavem yu",
+"Mi lobi yu","Mi love yuh","Mi yiidi ma"];
+
+var cv=document.getElementById("c"),ctx=cv.getContext("2d");
+var W,H,dpr,base,z,tz,offx,offy,anchor=null;
+var isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||innerWidth<700;
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- text sprites (glow baked in) ---- */
+var FS=32,PAD=10,FONT='"Noto Sans","Segoe UI",Roboto,Arial,sans-serif';
+function makeSprites(color){
+  return LANGS.map(function(s){
+    var txt=s+", ruhi",m=document.createElement("canvas"),g=m.getContext("2d");
+    g.font=FS+"px "+FONT;
+    var w=Math.ceil(g.measureText(txt).width)+PAD*2,h=FS+PAD*2;
+    m.width=w;m.height=h;
+    g.font=FS+"px "+FONT;g.textBaseline="middle";
+    g.shadowColor=color;g.shadowBlur=9;g.fillStyle=color;
+    g.fillText(txt,PAD,h/2+1);
+    return m;
+  });
+}
+var PINK=makeSprites("#ff4d9d"),GREEN=makeSprites("#2aff88");
+
+/* ---- particles ---- */
+var N=isMobile?850:1800,NP=isMobile?620:1350,NS=isMobile?140:300,NL=N-NP-NS;
+var bx=new Float32Array(N),by=new Float32Array(N),ph=new Float32Array(N),
+    fs=new Float32Array(N),sp=new Uint8Array(N);
+var i,k=0;
+function put(x,y,green){
+  bx[k]=x;by[k]=y;ph[k]=Math.random()*6.283;
+  fs[k]=1.3+Math.random()*0.8;
+  sp[k]=Math.floor(Math.random()*LANGS.length);
+  k++;
+}
+/* tulip bloom: three softly pointed petals forming a cup */
+var tulipPath=new Path2D();
+tulipPath.moveTo(0,68);
+tulipPath.bezierCurveTo(-24,38,-94,-10,-88,-88);
+tulipPath.bezierCurveTo(-84,-139,-43,-130,-8,-78);
+tulipPath.bezierCurveTo(-5,-111,5,-111,8,-78);
+tulipPath.bezierCurveTo(43,-130,84,-139,88,-88);
+tulipPath.bezierCurveTo(94,-10,24,38,0,68);
+tulipPath.closePath();
+for(i=0;i<NP;i++){
+  var tx,ty,tries=0;
+  do{
+    tx=(Math.random()-.5)*190;
+    ty=-140+Math.random()*215;
+    tries++;
+  }while(!ctx.isPointInPath(tulipPath,tx,ty)&&tries<100);
+  put(tx,ty);
+}
+/* stem: cubic bezier */
+function bez(t,a,b,c,d){var u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d;}
+var SX=[0,-45,55,0],SY=[58,150,235,345];
+for(i=0;i<NS;i++){
+  var t=Math.random();
+  put(bez(t,SX[0],SX[1],SX[2],SX[3])+(Math.random()-.5)*7,bez(t,SY[0],SY[1],SY[2],SY[3])+(Math.random()-.5)*4);
+}
+/* two leaves on the stem */
+for(i=0;i<NL;i++){
+  var side=i%2?1:-1,t0=side>0?0.55:0.72;
+  var ox=bez(t0,SX[0],SX[1],SX[2],SX[3]),oy=bez(t0,SY[0],SY[1],SY[2],SY[3]);
+  var u=Math.random(),wd=Math.sin(Math.PI*u)*14*(Math.random()*2-1);
+  var L=70,dx=side*0.86,dy=-0.5; /* leaf direction */
+  var px=ox+dx*L*u*1.0,py=oy+dy*L*u*1.0-18*Math.sin(Math.PI*u);
+  put(px+(-dy)*wd*0.5,py+dx*wd*0.5);
+}
+
+/* ---- stars ---- */
+var stars=[];
+for(i=0;i<(isMobile?55:110);i++)stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,p:Math.random()*6.283,s:.6+Math.random()*2.2});
+
+/* ---- view ---- */
+function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,isMobile?1.25:1.5);
+  W=innerWidth;H=innerHeight;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  base=Math.min(W*0.9/320,H*0.68/470);
+  z=tz=base;offx=W/2;offy=H*0.36;anchor=null;
+}
+addEventListener("resize",resize);resize();
+
+function zoomAt(px,py,f){
+  tz=Math.max(base*0.5,Math.min(base*22,tz*f));
+  anchor={wx:(px-offx)/z,wy:(py-offy)/z,px:px,py:py};
+}
+cv.addEventListener("wheel",function(e){
+  e.preventDefault();
+  var d=e.deltaMode===1?e.deltaY*30:e.deltaY;
+  zoomAt(e.clientX,e.clientY,Math.exp(-d*0.0018));
+},{passive:false});
+cv.addEventListener("dblclick",resize);
+
+var drag=null;
+cv.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||!pinch)drag={x:e.clientX,y:e.clientY};});
+addEventListener("pointermove",function(e){
+  if(!drag||pinch)return;
+  offx+=e.clientX-drag.x;offy+=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};anchor=null;
+});
+addEventListener("pointerup",function(){drag=null;});
+var pinch=null;
+function td(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+cv.addEventListener("touchstart",function(e){if(e.touches.length===2)pinch=td(e.touches);},{passive:true});
+cv.addEventListener("touchmove",function(e){
+  if(e.touches.length===2&&pinch){
+    e.preventDefault();var d=td(e.touches);
+    zoomAt((e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2,d/pinch);
+    pinch=d;
+  }
+},{passive:false});
+cv.addEventListener("touchend",function(e){if(e.touches.length<2)pinch=null;},{passive:true});
+
+/* ---- render ---- */
+function frame(ms){
+  if(document.hidden)return;
+  if(!frame.lastTime)frame.lastTime=0;
+  if(ms-frame.lastTime<33){requestAnimationFrame(frame);return;}
+  frame.lastTime=ms;
+  var t=ms/1000,c=1,s=0; // Keep the tulip upright; no rotation.
+  z+=(tz-z)*0.16;
+  if(anchor){offx=anchor.px-anchor.wx*z;offy=anchor.py-anchor.wy*z;}
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+
+  /* stars */
+  ctx.fillStyle="#fff";
+  for(var q=0;q<stars.length;q++){
+    var st=stars[q];
+    ctx.globalAlpha=.25+.75*(.5+.5*Math.sin(t*st.s+st.p));
+    ctx.beginPath();ctx.arc(st.x*W,st.y*H,st.r,0,6.2832);ctx.fill();
+  }
+
+  ctx.setTransform(dpr*z,0,0,dpr*z,dpr*offx,dpr*offy);
+  /* soft glow behind the bloom */
+  var gl=ctx.createRadialGradient(0,-35,0,0,-35,190);
+  gl.addColorStop(0,"rgba(255,77,157,.20)");gl.addColorStop(1,"rgba(255,77,157,0)");
+  ctx.globalAlpha=1;ctx.fillStyle=gl;ctx.fillRect(-200,-220,400,400);
+
+  ctx.globalCompositeOperation="lighter";
+  var zr=z/base,boost=zr>3?0.9:0.7;
+  var x0=-offx/z-40,x1=(W-offx)/z+40,y0=-offy/z-40,y1=(H-offy)/z+40;
+  for(var n=0;n<N;n++){
+    var x=bx[n],y=by[n],green=n>=NP;
+    if(!green){var rx=x*c-y*s;y=x*s+y*c;x=rx;}
+    if(x<x0||x>x1||y<y0||y>y1)continue;
+    var a=(reduce?0.82:(0.55+0.45*(0.5+0.5*Math.sin(t*1.1+ph[n]))))*boost;
+    ctx.globalAlpha=a;
+    var spr=(green?GREEN:PINK)[sp[n]],kk=fs[n]/FS,w=spr.width*kk,h=spr.height*kk;
+    ctx.drawImage(spr,x-w/2,y-h/2,w,h);
+  }
+  requestAnimationFrame(frame);
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){frame.lastTime=0;requestAnimationFrame(frame);}});
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
