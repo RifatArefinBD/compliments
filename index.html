@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>One Love, Every Language — Portrait Mosaic &amp; Love Tulip</title>
-  <meta name="description" content="A portrait woven from 'I love you' in 60 languages, plus a glowing tulip carrying love in 143 languages. One tap switches between the mosaic and the love tulip." />
+  <title>One Love, Every Language — Portrait Mosaic &amp; Love Lily</title>
+  <meta name="description" content="A portrait woven from 'I love you' in 60 languages, plus a glowing lily carrying love in 143 languages. One tap switches between the mosaic and the love lily." />
   <meta name="theme-color" content="#080402" />
   <meta name="color-scheme" content="dark" />
 
@@ -13,16 +13,16 @@
   <!-- Replace YOUR-DOMAIN with your real public domain after hosting. -->
   <meta property="og:url" content="https://YOUR-DOMAIN/index.html" />
   <meta property="og:title" content="One Love, Every Language" />
-  <meta property="og:description" content="A portrait woven from 'I love you' in 60 languages — and a glowing tulip carrying love in 143 languages." />
-  <meta property="og:image" content="ruhi-tulip-preview.jpg" />
-  <meta property="og:image:alt" content="A glowing pink tulip beneath the words For My Love, Ruhi" />
+  <meta property="og:description" content="A portrait woven from 'I love you' in 60 languages — and a glowing lily carrying love in 143 languages." />
+  <meta property="og:image" content="ruhi-lily-preview.jpg" />
+  <meta property="og:image:alt" content="A glowing pink lily beneath the words For My Love, Ruhi" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1734" />
   <meta property="og:image:height" content="907" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="One Love, Every Language" />
-  <meta name="twitter:description" content="A portrait in 60 languages, a tulip in 143." />
-  <meta name="twitter:image" content="ruhi-tulip-preview.jpg" />
+  <meta name="twitter:description" content="A portrait in 60 languages, a lily in 143." />
+  <meta name="twitter:image" content="ruhi-lily-preview.jpg" />
 
   <!-- Favicon: glowing pink heart -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 86C38 70 14 62 14 42 14 28 25 20 36 27c5 3 10 8 14 14 4-6 9-11 14-14 11-7 22 1 22 15 0 20-24 28-36 44z' fill='%23ff4d9d'/%3E%3C/svg%3E" />
@@ -91,7 +91,7 @@
     }
 
     /* =====================================================================
-     * MODE SWITCHER (Portrait Mosaic / Love Tulip)
+     * MODE SWITCHER (Portrait Mosaic / Love Lily)
      * ===================================================================== */
     #mode-switch {
       position: fixed;
@@ -137,32 +137,54 @@
       color: #1a0d06;
       box-shadow: 0 0 14px rgba(230, 179, 125, 0.42);
     }
-    body.mode-tulip #mode-switch {
+    body.mode-lily #mode-switch {
       background: rgba(20, 6, 13, 0.78);
       border-color: rgba(255, 77, 157, 0.22);
     }
-    body.mode-tulip #mode-switch button { color: rgba(255, 200, 220, 0.72); }
-    body.mode-tulip #mode-switch button:hover { color: #ffd9e8; background: rgba(255, 77, 157, 0.12); }
-    body.mode-tulip #mode-switch button.active {
+    body.mode-lily #mode-switch button { color: rgba(255, 200, 220, 0.72); }
+    body.mode-lily #mode-switch button:hover { color: #ffd9e8; background: rgba(255, 77, 157, 0.12); }
+    body.mode-lily #mode-switch button.active {
       background: linear-gradient(135deg, #ff4d9d, #ff86b9, #e6367f);
       color: #2b0616;
       box-shadow: 0 0 14px rgba(255, 77, 157, 0.48);
     }
 
-    /* Hide mosaic chrome while the tulip is playing */
-    body.mode-tulip #main-canvas,
-    body.mode-tulip #vignette-layer,
-    body.mode-tulip #caption-container,
-    body.mode-tulip #language-pill,
-    body.mode-tulip #mini-code-card,
-    body.mode-tulip #control-bar,
-    body.mode-tulip #customize-drawer,
-    body.mode-tulip #baking-indicator {
+    /* Hide mosaic chrome while the lily is playing */
+    body.mode-lily #main-canvas,
+    body.mode-lily #caption-container,
+    body.mode-lily #language-pill,
+    body.mode-lily #mini-code-card,
+    body.mode-lily #control-bar,
+    body.mode-lily #customize-drawer,
+    body.mode-lily #baking-indicator {
       display: none !important;
     }
 
+    /* Lily-mode chrome (hidden while the mosaic plays) */
+    #lily-caption,
+    #lily-bar,
+    #lily-drawer {
+      display: none;
+    }
+    body.mode-lily #lily-caption {
+      display: flex;
+      animation: softDrop 0.7s 0.05s ease both;
+    }
+    body.mode-lily #lily-bar { display: flex; }
+    body.mode-lily #lily-drawer { display: flex; }
+
+    /* Deep pink night vignette for the lily scene */
+    body.mode-lily #vignette-layer {
+      background:
+        radial-gradient(circle at 50% 44%,
+          rgba(255, 77, 157, 0.08) 0%,
+          rgba(0, 0, 0, 0.10) 45%,
+          rgba(0, 0, 0, 0.55) 78%,
+          rgba(0, 0, 0, 0.90) 100%);
+    }
+
     /* =====================================================================
-     * LOVE TULIP CANVAS (143 languages)
+     * LOVE LILY CANVAS (143 languages)
      * ===================================================================== */
     #c {
       display: none;
@@ -178,22 +200,48 @@
       cursor: grab;
     }
     #c:active { cursor: grabbing; }
-    body.mode-tulip #c { display: block; }
+    body.mode-lily #c { display: block; }
 
     #hint {
       display: none;
       position: fixed;
       left: 0;
       right: 0;
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
       text-align: center;
-      color: rgba(255, 255, 255, 0.45);
-      font: 12px/1.2 system-ui, sans-serif;
+      color: rgba(255, 190, 220, 0.55);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       pointer-events: none;
       z-index: 10;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
     }
-    body.mode-tulip #hint { display: block; }
+    body.mode-lily #hint { display: block; }
+
+    /* Gentle entrance animations */
+    @keyframes softDrop {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lilyFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    body.mode-lily #c { animation: lilyFade 0.5s ease both; }
+
+    /* Pink slider thumb inside the lily drawer */
+    #lily-drawer .warm-slider::-webkit-slider-thumb {
+      background: #ff86b9;
+      border-color: #2b0616;
+      box-shadow: 0 0 12px rgba(255, 134, 185, 0.6);
+    }
+    #lily-drawer .warm-slider::-moz-range-thumb {
+      background: #ff86b9;
+      border-color: #2b0616;
+      box-shadow: 0 0 12px rgba(255, 134, 185, 0.6);
+    }
 
         .font-editorial {
       font-family: "Cormorant Garamond", Georgia, serif;
@@ -319,14 +367,258 @@
     .toggle-track.on .toggle-thumb {
       transform: translateX(16px);
     }
+
+    /* Toast sits below the mode switcher (which occupies the top center) */
+    #toast-msg {
+      top: calc(env(safe-area-inset-top, 0px) + 146px);
+    }
+    @media (min-width: 640px) {
+      #toast-msg { top: calc(env(safe-area-inset-top, 0px) + 172px); }
+    }
+
+    /* =====================================================================
+     * UNLOCK GATE — secret code required before the site opens
+     * ===================================================================== */
+    #unlock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 77, 157, 0.16) 0%, rgba(8, 4, 2, 0.90) 55%, rgba(4, 2, 1, 0.97) 100%);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    #unlock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .unlock-card {
+      width: min(92vw, 340px);
+      border-radius: 24px;
+      padding: 26px 22px 20px;
+      text-align: center;
+      animation: softDrop 0.7s ease both;
+    }
+    .unlock-card.shake {
+      animation: shakeX 0.45s ease;
+    }
+    @keyframes shakeX {
+      10%, 90% { transform: translateX(-4px); }
+      20%, 80% { transform: translateX(7px); }
+      30%, 50%, 70% { transform: translateX(-9px); }
+      40%, 60% { transform: translateX(9px); }
+    }
+    #code-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0 20px;
+    }
+    .code-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: rgba(241, 207, 161, 0.14);
+      border: 1px solid rgba(241, 207, 161, 0.35);
+      transition: all 0.18s ease;
+    }
+    .code-dot.filled {
+      background: #ff86b9;
+      border-color: #ff86b9;
+      box-shadow: 0 0 12px rgba(255, 134, 185, 0.85);
+      transform: scale(1.18);
+    }
+    #code-dots.error .code-dot {
+      background: #ff5c6a;
+      border-color: #ff5c6a;
+      box-shadow: 0 0 10px rgba(255, 92, 106, 0.7);
+    }
+    #keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      touch-action: manipulation;
+    }
+    .key-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid rgba(241, 207, 161, 0.18);
+      background: rgba(255, 255, 255, 0.045);
+      color: #f7e5ce;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 20px;
+      height: clamp(50px, 13vw, 60px);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .key-btn:active {
+      transform: scale(0.93);
+      background: rgba(255, 134, 185, 0.20);
+      border-color: rgba(255, 134, 185, 0.55);
+    }
+    .key-btn.action {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: #ffb8d4;
+    }
+    .key-btn.enter {
+      background: rgba(255, 77, 157, 0.16);
+      border-color: rgba(255, 77, 157, 0.45);
+      color: #ffe3ef;
+    }
+    #unlock-msg {
+      min-height: 14px;
+      margin-top: 12px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 139, 158, 0.9);
+    }
+
+    /* =====================================================================
+     * MUSIC CONTROLLER — ♪ button inside the control bars, popover above
+     * ===================================================================== */
+    .btn-music {
+      color: #e8cda6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.mode-lily .btn-music { color: #ffd9e8; }
+    .btn-music.playing {
+      color: #ffd9e8;
+      text-shadow: 0 0 10px rgba(255, 134, 185, 0.85);
+    }
+    body:not(.mode-lily) .btn-music.playing {
+      color: #ffe9c9;
+      text-shadow: 0 0 10px rgba(241, 207, 161, 0.85);
+    }
+    .btn-music.playing svg {
+      animation: notePulse 1.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px rgba(255, 134, 185, 0.8));
+    }
+    @keyframes notePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+
+    #music-popover {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 70px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    }
+    #music-popover.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    #music-popover button {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f2d9b8;
+      padding: 4px;
+      border-radius: 999px;
+      transition: transform 0.12s ease, color 0.18s ease, background 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #music-popover button:hover { color: #fff3df; background: rgba(241, 207, 161, 0.12); }
+    #music-popover button:active { transform: scale(0.9); }
+    #btn-music-toggle { width: 32px; height: 32px; }
+    #btn-music-mute { width: 28px; height: 28px; }
+    #music-volume { width: 84px; }
+    @media (max-width: 380px) {
+      #music-volume { width: 64px; }
+      #music-popover { padding: 8px 11px; gap: 6px; }
+    }
+    /* the gesture hint would sit right under the popover — hide it while open */
+    body.music-pop #hint { display: none !important; }
+    /* Animated equalizer bars while the song plays */
+    .eq-bar { transform-origin: center bottom; }
+    #btn-music-toggle.playing .eq-bar {
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+    #btn-music-toggle.playing .eq-bar:nth-child(2) { animation-delay: 0.25s; }
+    #btn-music-toggle.playing .eq-bar:nth-child(3) { animation-delay: 0.5s; }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #btn-music-toggle.playing .eq-bar { animation: none; }
+      .btn-music.playing svg { animation: none; }
+      .unlock-card { animation: none; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Mode Switcher: Portrait Mosaic / Love Tulip -->
+  <!-- Secret Unlock Gate: the site stays locked until the code is entered -->
+  <div id="unlock-screen" role="dialog" aria-modal="true" aria-label="Unlock the site">
+    <div class="unlock-card glass-panel">
+      <svg class="w-9 h-9 mx-auto mb-2.5 text-[#ff86b9] drop-shadow-[0_0_14px_rgba(255,77,157,0.75)]" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+        <path d="M50 86C38 70 14 62 14 42 14 28 25 20 36 27c5 3 10 8 14 14 4-6 9-11 14-14 11-7 22 1 22 15 0 20-24 28-36 44z" />
+      </svg>
+      <h1 class="font-editorial italic text-2xl leading-none text-[#f8e6ce]">
+        for my love, <span class="text-[#ff86b9]">ruhi</span>
+      </h1>
+      <p class="font-mono-code text-[10px] tracking-[0.18em] uppercase text-[#ffb8d4]/70 mt-2.5">
+        enter the secret code to unlock
+      </p>
+
+      <div id="code-dots" aria-hidden="true">
+        <span class="code-dot"></span>
+        <span class="code-dot"></span>
+        <span class="code-dot"></span>
+        <span class="code-dot"></span>
+      </div>
+
+      <div id="keypad">
+        <button class="key-btn" type="button" data-key="1">1</button>
+        <button class="key-btn" type="button" data-key="2">2</button>
+        <button class="key-btn" type="button" data-key="3">3</button>
+        <button class="key-btn" type="button" data-key="4">4</button>
+        <button class="key-btn" type="button" data-key="5">5</button>
+        <button class="key-btn" type="button" data-key="6">6</button>
+        <button class="key-btn" type="button" data-key="7">7</button>
+        <button class="key-btn" type="button" data-key="8">8</button>
+        <button class="key-btn" type="button" data-key="9">9</button>
+        <button class="key-btn action" type="button" data-key="del">DEL</button>
+        <button class="key-btn" type="button" data-key="0">0</button>
+        <button class="key-btn enter" type="button" data-key="ok">ENTER</button>
+      </div>
+
+      <p id="unlock-msg" class="font-mono-code" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Mode Switcher: Portrait Mosaic / Love Lily -->
   <div id="mode-switch">
     <button type="button" id="btn-mode-mosaic" class="active">Mosaic</button>
-    <button type="button" id="btn-mode-tulip">Tulip</button>
+    <button type="button" id="btn-mode-lily">Lily</button>
   </div>
 
   <!-- Interactive Main Canvas -->
@@ -342,6 +634,16 @@
     </h1>
     <p id="top-subcaption" class="font-mono-code text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-[#d8b48b]/75 mt-1">
       <span id="live-counter-top">1</span> &ldquo;I love you&rdquo;s &middot; 60 languages
+    </p>
+  </header>
+
+  <!-- Top Center Editorial Caption (Lily mode) -->
+  <header id="lily-caption" class="fixed top-5 sm:top-7 left-0 right-0 z-20 flex flex-col items-center pointer-events-none px-4 text-center">
+    <h1 class="font-editorial italic text-xl sm:text-3xl tracking-wide text-[#f7e5ce] drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)]">
+      for my love, <span class="text-[#ff86b9]">ruhi</span>
+    </h1>
+    <p class="font-mono-code text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-[#ff9ec7]/75 mt-1">
+      <span id="lily-lang-count">143</span> &ldquo;I love you&rdquo;s &middot; one glowing lily
     </p>
   </header>
 
@@ -394,6 +696,57 @@
         <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
       </svg>
       <span class="hidden sm:inline">Customize</span>
+    </button>
+
+    <!-- Music Controller Toggle -->
+    <button class="btn-music flex items-center justify-center p-2.5 rounded-full hover:bg-[#f1cfa1]/12 active:scale-95 transition" type="button" data-music-toggle title="Music" aria-label="Open music controls">
+      <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Bottom Center Control Bar (Lily mode) -->
+  <nav id="lily-bar" class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-full glass-panel max-w-[96vw]">
+    <button id="btn-lily-replay" type="button" title="Replay Flower Opening" class="flex items-center gap-1.5 px-3 py-2.5 rounded-full text-[#ffd9e8] hover:bg-[#ff4d9d]/12 active:scale-95 transition font-mono-code text-[11px] sm:text-xs whitespace-nowrap">
+      <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span class="hidden sm:inline">Replay</span>
+    </button>
+
+    <div class="flex items-center rounded-full bg-black/25 border border-[#ff4d9d]/20 px-0.5">
+      <button id="btn-lily-zoom-out" type="button" title="Zoom Out" class="p-2 text-[#ffd9e8] hover:bg-[#ff4d9d]/12 rounded-full active:scale-90 transition">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button id="btn-lily-zoom-reset" type="button" title="Fit to Screen" class="px-1.5 py-1.5 font-mono-code text-[10px] sm:text-[11px] text-[#ffcfdf]/85 hover:text-white transition min-w-[38px] text-center">
+        100%
+      </button>
+      <button id="btn-lily-zoom-in" type="button" title="Zoom In" class="p-2 text-[#ffd9e8] hover:bg-[#ff4d9d]/12 rounded-full active:scale-90 transition">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+
+    <button id="btn-lily-customize" type="button" class="flex items-center gap-1.5 px-3 py-2.5 rounded-full text-[#ffd9e8] hover:bg-[#ff4d9d]/12 active:scale-95 transition font-mono-code text-[11px] sm:text-xs whitespace-nowrap">
+      <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+        <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+        <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+      </svg>
+      <span class="hidden sm:inline">Customize</span>
+    </button>
+
+    <!-- Music Controller Toggle -->
+    <button class="btn-music flex items-center justify-center p-2.5 rounded-full hover:bg-[#ff4d9d]/12 active:scale-95 transition" type="button" data-music-toggle title="Music" aria-label="Open music controls">
+      <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
     </button>
   </nav>
 
@@ -501,37 +854,110 @@
     </div>
   </aside>
 
+  <!-- Collapsible Customize Glass Drawer (Lily mode) -->
+  <aside id="lily-drawer" class="fixed right-3 sm:right-5 bottom-[76px] sm:bottom-[84px] z-30 w-[calc(100vw-24px)] max-w-[330px] max-h-[70vh] glass-panel rounded-2xl flex flex-col overflow-hidden transition-all duration-300 opacity-0 pointer-events-none translate-y-3 scale-95">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-[#ff4d9d]/15">
+      <div>
+        <h2 class="font-editorial italic text-xl leading-none text-[#f8e6ce]">Customize Lily</h2>
+        <p class="font-mono-code text-[10px] text-[#ff9ec7]/65 mt-0.5"><span id="lily-drawer-count">143</span> languages &middot; live render</p>
+      </div>
+      <button id="btn-lily-close-drawer" type="button" class="p-1.5 rounded-full text-[#ffb8d4]/75 hover:text-white hover:bg-white/10 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-scroll overflow-y-auto px-4 py-3.5 space-y-4">
+      <!-- Glow Intensity Slider -->
+      <div>
+        <div class="flex justify-between font-mono-code text-[10px] text-[#ffd0e2] mb-1">
+          <span>Glow Intensity</span><span id="val-lily-glow">0.85</span>
+        </div>
+        <input id="slider-lily-glow" type="range" min="0" max="1.6" step="0.05" value="0.85" class="warm-slider" />
+      </div>
+
+      <!-- Toggles -->
+      <div class="space-y-2.5 pt-0.5">
+        <button id="toggle-lily-motion" type="button" class="w-full flex items-center justify-between text-left py-0.5">
+          <span class="font-mono-code text-[11px] text-[#ffd9e8]">Animate Motion</span>
+          <span class="toggle-track on"><span class="toggle-thumb"></span></span>
+        </button>
+        <button id="toggle-lily-stars" type="button" class="w-full flex items-center justify-between text-left py-0.5">
+          <span class="font-mono-code text-[11px] text-[#ffd9e8]">Show Stars</span>
+          <span class="toggle-track on"><span class="toggle-thumb"></span></span>
+        </button>
+        <button id="toggle-lily-hint" type="button" class="w-full flex items-center justify-between text-left py-0.5">
+          <span class="font-mono-code text-[11px] text-[#ffd9e8]">Show Gesture Hint</span>
+          <span class="toggle-track on"><span class="toggle-thumb"></span></span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
   <!-- Toast Message Box (No alert()) -->
-  <div id="toast-msg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-panel font-mono-code text-xs text-[#ffe8cc] opacity-0 pointer-events-none transition-all duration-300 -translate-y-2">
+  <div id="toast-msg" class="fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-panel font-mono-code text-xs text-[#ffe8cc] opacity-0 pointer-events-none transition-all duration-300 -translate-y-2">
     Message
   </div>
 
   <!-- Subtle Processing Indicator -->
-  <div id="baking-indicator" class="fixed top-4 right-4 z-40 hidden items-center gap-2 px-3 py-1.5 rounded-full glass-panel font-mono-code text-[10px] text-[#f4d8b3]">
+  <div id="baking-indicator" class="fixed top-4 left-4 z-40 hidden items-center gap-2 px-3 py-1.5 rounded-full glass-panel font-mono-code text-[10px] text-[#f4d8b3]">
     <span class="w-2 h-2 rounded-full bg-[#f4d8b3] animate-pulse"></span>
     Weaving languages&hellip;
   </div>
 
-  <!-- Mode Controller: Portrait Mosaic / Love Tulip -->
+  <!-- Background Music (starts after the unlock gate) -->
+  <audio id="bg-music" src="background-music.mp3" loop preload="auto"></audio>
+
+  <!-- Music Controller Popover (opens above the control bar) -->
+  <div id="music-popover" class="glass-panel" role="dialog" aria-label="Music controls">
+    <button id="btn-music-toggle" type="button" aria-label="Play or pause music" title="Play / Pause">
+      <!-- play (shown while paused) -->
+      <svg class="icon-play w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3c-.7-.4-1.6.1-1.6.9z" />
+      </svg>
+      <!-- animated equalizer (shown while playing) -->
+      <svg class="icon-eq w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect class="eq-bar" x="4" y="6" width="3.6" height="14" rx="1.6" />
+        <rect class="eq-bar" x="10.2" y="4" width="3.6" height="16" rx="1.6" />
+        <rect class="eq-bar" x="16.4" y="8" width="3.6" height="12" rx="1.6" />
+      </svg>
+    </button>
+    <button id="btn-music-mute" type="button" aria-label="Mute music" title="Mute / Unmute">
+      <!-- volume on -->
+      <svg class="icon-vol w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none" />
+        <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+      </svg>
+      <!-- muted -->
+      <svg class="icon-muted w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none" />
+        <line x1="16" y1="9" x2="21" y2="14" />
+        <line x1="21" y1="9" x2="16" y2="14" />
+      </svg>
+    </button>
+    <input id="music-volume" type="range" class="warm-slider" min="0" max="1" step="0.01" value="0.7" aria-label="Music volume" title="Volume" />
+  </div>
+
+  <!-- Mode Controller: Portrait Mosaic / Love Lily -->
   <script>
     (function () {
       'use strict';
       window.APP_MODE = 'mosaic';
       var btnM = document.getElementById('btn-mode-mosaic');
-      var btnT = document.getElementById('btn-mode-tulip');
+      var btnT = document.getElementById('btn-mode-lily');
 
       function setMode(m) {
         if (window.APP_MODE === m) return;
         window.APP_MODE = m;
-        document.body.classList.toggle('mode-tulip', m === 'tulip');
+        document.body.classList.toggle('mode-lily', m === 'lily');
         btnM.classList.toggle('active', m === 'mosaic');
-        btnT.classList.toggle('active', m === 'tulip');
+        btnT.classList.toggle('active', m === 'lily');
         window.dispatchEvent(new Event('resize'));
-        if (m === 'tulip' && window.__tulip) window.__tulip.refresh();
+        if (m === 'lily' && window.__lily) window.__lily.refresh();
       }
 
       btnM.addEventListener('click', function () { setMode('mosaic'); });
-      btnT.addEventListener('click', function () { setMode('tulip'); });
+      btnT.addEventListener('click', function () { setMode('lily'); });
       window.__setMode = setMode;
 
       // Refit canvases after the phone is rotated (iOS settles late)
@@ -1242,6 +1668,7 @@
               showToast('Could not process image.');
             } finally {
               bakingIndicator.style.display = 'none';
+              markDirty();
             }
           }, 16);
         });
@@ -1410,6 +1837,12 @@
       /* =====================================================================
        * 11. MAIN 60FPS RENDER LOOP
        * ===================================================================== */
+      // Render-on-demand: while nothing is animating (camera settled, no
+      // pointer, no auto-tour, no intro) the full redraw is skipped, so an
+      // idle mosaic costs effectively zero CPU/GPU.
+      let frameDirty = true;
+      function markDirty() { frameDirty = true; }
+
       function resizeCanvas() {
         viewW = window.innerWidth;
         viewH = window.innerHeight;
@@ -1417,11 +1850,23 @@
         mainCanvas.width = Math.round(viewW * dpr);
         mainCanvas.height = Math.round(viewH * dpr);
         mainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        markDirty();
       }
 
       function renderLoop(now) {
         requestAnimationFrame(renderLoop);
         if (window.APP_MODE !== 'mosaic') return;
+
+        // Skip the expensive redraw when nothing on screen is changing
+        const cameraMoving =
+          Math.abs(camera.scale - camera.targetScale) > 0.0006 ||
+          Math.abs(camera.offsetX - camera.targetOffsetX) > 0.05 ||
+          Math.abs(camera.offsetY - camera.targetOffsetY) > 0.05;
+        const tourRunning =
+          state.autoTour && !intro.active && salientPoints.length > 0 &&
+          now - pointer.lastUserAction > 2600;
+        if (!frameDirty && !intro.active && !cameraMoving && !tourRunning) return;
+        frameDirty = false;
 
         const theme = THEMES[state.theme] || THEMES['warm-gold'];
         mainCtx.fillStyle = theme.bg;
@@ -1600,6 +2045,7 @@
        * ===================================================================== */
       mainCanvas.addEventListener('mousemove', (e) => {
         pointer.active = true;
+        markDirty();
         pointer.screenX = e.clientX;
         pointer.screenY = e.clientY;
         pointer.lastUserAction = performance.now();
@@ -1618,12 +2064,14 @@
       mainCanvas.addEventListener('mouseleave', () => {
         pointer.active = false;
         pointer.dragging = false;
+        markDirty();
         mainCanvas.classList.remove('is-dragging');
         languagePill.style.opacity = '0';
       });
 
       mainCanvas.addEventListener('mousedown', (e) => {
         if (intro.active) return;
+        markDirty();
         pointer.dragging = true;
         pointer.lastX = e.clientX;
         pointer.lastY = e.clientY;
@@ -1633,11 +2081,13 @@
 
       window.addEventListener('mouseup', () => {
         pointer.dragging = false;
+        markDirty();
         mainCanvas.classList.remove('is-dragging');
       });
 
       // Double click resets zoom
       mainCanvas.addEventListener('dblclick', () => {
+        markDirty();
         intro.active = false;
         camera.targetScale = 1.0;
         camera.targetOffsetX = 0;
@@ -1647,6 +2097,7 @@
       // Wheel Zoom centered on cursor
       mainCanvas.addEventListener('wheel', (e) => {
         e.preventDefault();
+        markDirty();
         intro.active = false;
         pointer.lastUserAction = performance.now();
 
@@ -1668,6 +2119,7 @@
 
       // Touch interactions (1-finger spotlight / pan, 2-finger pinch zoom)
       mainCanvas.addEventListener('touchstart', (e) => {
+        markDirty();
         pointer.lastUserAction = performance.now();
         if (e.touches.length === 2) {
           pinch.active = true;
@@ -1688,6 +2140,7 @@
       }, { passive: true });
 
       mainCanvas.addEventListener('touchmove', (e) => {
+        markDirty();
         pointer.lastUserAction = performance.now();
         if (pinch.active && e.touches.length === 2) {
           e.preventDefault();
@@ -1717,6 +2170,7 @@
       }, { passive: false });
 
       mainCanvas.addEventListener('touchend', (e) => {
+        markDirty();
         if (e.touches.length < 2) pinch.active = false;
         if (e.touches.length === 0) pointer.dragging = false;
       }, { passive: true });
@@ -1810,6 +2264,7 @@
       sliderGlow.addEventListener('input', () => {
         state.glowIntensity = parseFloat(sliderGlow.value);
         valGlow.textContent = state.glowIntensity.toFixed(2);
+        markDirty();
       });
 
       // Custom Caption
@@ -1834,6 +2289,7 @@
       });
       wireToggle('toggle-autotour', 'autoTour', () => {
         tour.lastSwitch = 0;
+        markDirty();
       });
       wireToggle('toggle-codecard', 'showCodeCard', (on) => {
         miniCodeCard.style.opacity = on ? '1' : '0';
@@ -1895,7 +2351,7 @@
   </script>
 
   <!-- =====================================================================
-       LOVE TULIP — A Compliment in 143 Languages (mode: tulip)
+       LOVE LILY — A Compliment in 143 Languages (mode: lily)
        ===================================================================== -->
   <canvas id="c"></canvas>
   <div id="hint">scroll or pinch to zoom, drag to move, double-click to reset</div>
@@ -1939,6 +2395,21 @@
   }
   var PINK=makeSprites("#ff4d9d"),GREEN=makeSprites("#2aff88");
 
+  /* ---- control state (mirrors the mosaic control bar) ---- */
+  var glowMul=0.85,      /* lily glow intensity slider  */
+      motionOn=true,     /* animate particles & stars   */
+      starsOn=true,      /* twinkle background stars     */
+      hintOn=true;       /* bottom gesture hint          */
+  var needRedraw=true,   /* render-on-demand flag        */
+      simT=0,            /* freezable animation clock    */
+      openStart=-1,      /* flower-opening timestamp(ms) */
+      qStep=1,           /* adaptive particle stride     */
+      slowF=0,fastF=0;   /* frame cadence counters       */
+  var OPEN_DUR=2100,PETAL_STAG=150,PETAL_DUR=1100; /* opening timeline */
+  var peA=[1,1,1,1,1,1]; /* eased per-petal open progress */
+  var zoomPct=document.getElementById("btn-lily-zoom-reset"),
+      hintEl=document.getElementById("hint");
+
   /* ---- particles ---- */
   var N=isMobile?850:1800,NP=isMobile?620:1350,NS=isMobile?140:300,NL=N-NP-NS;
   var bx=new Float32Array(N),by=new Float32Array(N),ph=new Float32Array(N),
@@ -1950,23 +2421,37 @@
     sp[k]=Math.floor(Math.random()*LANGS.length);
     k++;
   }
-  /* tulip bloom: three softly pointed petals forming a cup */
-  var tulipPath=new Path2D();
-  tulipPath.moveTo(0,68);
-  tulipPath.bezierCurveTo(-24,38,-94,-10,-88,-88);
-  tulipPath.bezierCurveTo(-84,-139,-43,-130,-8,-78);
-  tulipPath.bezierCurveTo(-5,-111,5,-111,8,-78);
-  tulipPath.bezierCurveTo(43,-130,84,-139,88,-88);
-  tulipPath.bezierCurveTo(94,-10,24,38,0,68);
-  tulipPath.closePath();
-  for(i=0;i<NP;i++){
-    var tx,ty,tries=0;
-    do{
-      tx=(Math.random()-.5)*190;
-      ty=-140+Math.random()*215;
-      tries++;
-    }while(!ctx.isPointInPath(tulipPath,tx,ty)&&tries<100);
-    put(tx,ty);
+  /* lily bloom: six pointed petals generated petal-by-petal, so every
+     particle carries local (u,s) coords that drive the bud→open animation */
+  var CX=0,CY=-22; /* throat center */
+  var PETALS=[[0,118,27],[0.88,112,26],[-0.88,112,26],[2.02,95,24],[-2.02,95,24],[3.1416,78,22]];
+  var FOLD=0.15,SHRINK=0.74,NARROW=0.5; /* closed-bud pose per petal */
+  var otx=[],oty=[],opx=[],opy=[],ohw=[],   /* open pose   */
+      ztx=[],zty=[],zpx=[],zpy=[],zhw=[];   /* closed pose */
+  var bpet=new Uint8Array(NP),bu=new Float32Array(NP),bs=new Float32Array(NP);
+  var petalArea=0;
+  for(i=0;i<PETALS.length;i++)petalArea+=PETALS[i][1]*PETALS[i][2];
+  var placed=0;
+  for(i=0;i<PETALS.length;i++){
+    var A=PETALS[i][0],L=PETALS[i][1],Wd=PETALS[i][2];
+    /* open pose */
+    otx[i]=CX+Math.sin(A)*L;    oty[i]=CY-Math.cos(A)*L;
+    opx[i]=Math.cos(A);         opy[i]=Math.sin(A);  ohw[i]=Wd*1.7;
+    /* closed bud pose: folded toward vertical, shorter & narrower */
+    var A2=A*FOLD,L2=L*SHRINK;
+    ztx[i]=CX+Math.sin(A2)*L2;  zty[i]=CY-Math.cos(A2)*L2;
+    zpx[i]=Math.cos(A2);        zpy[i]=Math.sin(A2); zhw[i]=Wd*1.7*NARROW;
+    /* particle quota proportional to petal area; last petal absorbs the remainder */
+    var cnt=(i===PETALS.length-1)?(NP-placed):Math.min(NP-placed,Math.round(NP*L*Wd/petalArea));
+    for(var j=0;j<cnt;j++){
+      var u=0,s=0,tw=0;
+      do{ u=Math.random(); s=Math.random()*2-1; tw++; }
+      while(Math.random()>4*u*(1-u)&&tw<6);
+      var wdt=2*u*(1-u)*ohw[i];
+      put(CX+(otx[i]-CX)*u+opx[i]*s*wdt, CY+(oty[i]-CY)*u+opy[i]*s*wdt);
+      bpet[k-1]=i;bu[k-1]=u;bs[k-1]=s;
+      placed++;
+    }
   }
   /* stem: cubic bezier */
   function bez(t,a,b,c,d){var u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d;}
@@ -1989,18 +2474,42 @@
   var stars=[];
   for(i=0;i<(isMobile?55:110);i++)stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,p:Math.random()*6.283,s:.6+Math.random()*2.2});
 
+  /* ---- drifting petals on the night air ---- */
+  var NDP=isMobile?10:16;
+  var pdx=new Float32Array(NDP),pdy=new Float32Array(NDP),pdv=new Float32Array(NDP),
+      pdp=new Float32Array(NDP),pds=new Float32Array(NDP),pdr=new Float32Array(NDP),
+      pdw=new Float32Array(NDP),psz=new Float32Array(NDP),pda=new Float32Array(NDP);
+  var pcol=[];
+  for(i=0;i<NDP;i++){
+    pdx[i]=Math.random();pdy[i]=Math.random();
+    pdv[i]=5+Math.random()*9;          /* fall speed px/s */
+    pdp[i]=Math.random()*6.283;        /* sway phase      */
+    pds[i]=0.2+Math.random()*0.45;     /* sway frequency  */
+    pdr[i]=Math.random()*6.283;        /* base rotation   */
+    pdw[i]=(Math.random()<0.5?-1:1)*(0.15+Math.random()*0.35);
+    psz[i]=9+Math.random()*11;         /* size px         */
+    pda[i]=0.13+Math.random()*0.2;     /* alpha           */
+    pcol[i]=Math.random()<0.5?"#ff5c9f":"#ff8fc0";
+  }
+  var smallPetal=new Path2D();
+  smallPetal.moveTo(0,0);
+  smallPetal.bezierCurveTo(0.3,-0.4,0.75,-0.32,1,0);
+  smallPetal.bezierCurveTo(0.75,0.32,0.3,0.4,0,0);
+  smallPetal.closePath();
+
   /* ---- view ---- */
   function resize(){
     dpr=Math.min(window.devicePixelRatio||1,isMobile?1.25:1.5);
     W=innerWidth;H=innerHeight;
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
     base=Math.min(W*0.9/320,H*0.68/470);
-    z=tz=base;offx=W/2;offy=H*0.36;anchor=null;
+    z=tz=base;offx=W/2;offy=H*0.36;anchor=null;needRedraw=true;
   }
   addEventListener("resize",resize);resize();
 
   function zoomAt(px,py,f){
     tz=Math.max(base*0.5,Math.min(base*22,tz*f));
+    needRedraw=true;
     anchor={wx:(px-offx)/z,wy:(py-offy)/z,px:px,py:py};
   }
   cv.addEventListener("wheel",function(e){
@@ -2011,10 +2520,10 @@
   cv.addEventListener("dblclick",resize);
 
   var drag=null;
-  cv.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||!pinch)drag={x:e.clientX,y:e.clientY};});
+  cv.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||!pinch){drag={x:e.clientX,y:e.clientY};needRedraw=true;}});
   addEventListener("pointermove",function(e){
     if(!drag||pinch)return;
-    offx+=e.clientX-drag.x;offy+=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};anchor=null;
+    offx+=e.clientX-drag.x;offy+=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};anchor=null;needRedraw=true;
   });
   addEventListener("pointerup",function(){drag=null;});
   var pinch=null;
@@ -2031,54 +2540,430 @@
 
   /* ---- render ---- */
   function frame(ms){
-    if(window.APP_MODE!=="tulip"){if(!document.hidden)requestAnimationFrame(frame);return;}
+    if(window.APP_MODE!=="lily"){if(!document.hidden)requestAnimationFrame(frame);return;}
     if(document.hidden)return;
     if(!frame.lastTime)frame.lastTime=0;
-    if(ms-frame.lastTime<33){requestAnimationFrame(frame);return;}
+    var gap=ms-frame.lastTime;
+    if(gap<33){requestAnimationFrame(frame);return;}
     frame.lastTime=ms;
-    var t=ms/1000,c=1,s=0; // Keep the tulip upright; no rotation.
+    var dt=Math.min(120,gap);
+
+    /* flower opening (bud → bloom) progress */
+    var opening=false,el=0;
+    if(openStart>=0){
+      el=ms-openStart;
+      if(el>=OPEN_DUR){openStart=-1;}
+      else{opening=true;needRedraw=true;}
+    }
+    var be=opening?1-Math.pow(1-Math.min(1,el/950),3):1;
+    if(opening)for(var pi=0;pi<PETALS.length;pi++){
+      var pe=(el-pi*PETAL_STAG)/PETAL_DUR;
+      peA[pi]=pe<=0?0:pe>=1?1:easeBack(pe);
+    }
+    /* render-on-demand: when motion is off, only redraw on interaction */
+    if(!motionOn&&!needRedraw){requestAnimationFrame(frame);return;}
+    needRedraw=false;
+    if(motionOn)simT+=dt/1000;
+    var t=simT,c=1,s=0; // Keep the lily upright; no rotation.
     z+=(tz-z)*0.16;
     if(anchor){offx=anchor.px-anchor.wx*z;offy=anchor.py-anchor.wy*z;}
+    if(Math.abs(tz-z)>0.02)needRedraw=true;
 
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
     ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
 
     /* stars */
-    ctx.fillStyle="#fff";
-    for(var q=0;q<stars.length;q++){
-      var st=stars[q];
-      ctx.globalAlpha=.25+.75*(.5+.5*Math.sin(t*st.s+st.p));
-      ctx.beginPath();ctx.arc(st.x*W,st.y*H,st.r,0,6.2832);ctx.fill();
+    if(starsOn){
+      ctx.fillStyle="#fff";
+      for(var q=0;q<stars.length;q++){
+        var st=stars[q];
+        ctx.globalAlpha=.25+.75*(.5+.5*Math.sin(t*st.s+st.p));
+        ctx.beginPath();ctx.arc(st.x*W,st.y*H,st.r,0,6.2832);ctx.fill();
+      }
+    }
+
+    /* drifting petals falling past the night sky */
+    if(!reduce){
+      for(var d=0;d<NDP;d++){
+        var dy2=((pdy[d]*H+t*pdv[d])%(H+80))-40;
+        var dx2=pdx[d]*W+Math.sin(t*pds[d]+pdp[d])*30;
+        ctx.globalAlpha=pda[d]*(0.72+0.28*Math.sin(t*0.8+pdp[d]));
+        ctx.fillStyle=pcol[d];
+        ctx.save();
+        ctx.translate(dx2,dy2);
+        ctx.rotate(pdr[d]+t*pdw[d]);
+        ctx.scale(psz[d],psz[d]);
+        ctx.translate(-0.5,-0.2);
+        ctx.fill(smallPetal);
+        ctx.restore();
+      }
     }
 
     ctx.setTransform(dpr*z,0,0,dpr*z,dpr*offx,dpr*offy);
-    /* soft glow behind the bloom */
+    if(!reduce){
+      /* gentle breeze: the whole flower sways from the stem base & bobs */
+      var sway=Math.sin(t*0.55)*0.017+Math.sin(t*0.23+1.7)*0.009;
+      ctx.translate(0,345);ctx.rotate(sway);ctx.translate(0,-345);
+      ctx.translate(0,Math.sin(t*0.8)*2.5);
+    }
+    if(be<1){ctx.translate(0,-22);ctx.scale(0.88+0.12*be,0.88+0.12*be);ctx.translate(0,22);}
+    /* soft glow behind the bloom (lily glow slider) */
+    var halo=(Math.min(1.6,glowMul)/0.85)*0.20;
+    if(opening)halo*=1+0.8*Math.sin(Math.PI*(el/OPEN_DUR));
     var gl=ctx.createRadialGradient(0,-35,0,0,-35,190);
-    gl.addColorStop(0,"rgba(255,77,157,.20)");gl.addColorStop(1,"rgba(255,77,157,0)");
-    ctx.globalAlpha=1;ctx.fillStyle=gl;ctx.fillRect(-200,-220,400,400);
+    gl.addColorStop(0,"rgba(255,77,157,"+halo.toFixed(3)+")");gl.addColorStop(1,"rgba(255,77,157,0)");
+    ctx.globalAlpha=be;ctx.fillStyle=gl;ctx.fillRect(-200,-220,400,400);
 
     ctx.globalCompositeOperation="lighter";
-    var zr=z/base,boost=zr>3?0.9:0.7;
+    var zr=z/base,boost=(zr>3?0.9:0.7)*(0.75+0.3*glowMul);
     var x0=-offx/z-40,x1=(W-offx)/z+40,y0=-offy/z-40,y1=(H-offy)/z+40;
-    for(var n=0;n<N;n++){
+    for(var n=0;n<N;n+=qStep){
       var x=bx[n],y=by[n],green=n>=NP;
+      if(opening&&!green){
+        var e2=peA[bpet[n]];
+        if(e2<1){
+          var pI=bpet[n],u2=bu[n],s2=bs[n];
+          var ax=ztx[pI]+(otx[pI]-ztx[pI])*e2,
+              ay=zty[pI]+(oty[pI]-zty[pI])*e2,
+              pvx=zpx[pI]+(opx[pI]-zpx[pI])*e2,
+              pvy=zpy[pI]+(opy[pI]-zpy[pI])*e2,
+              hw2=zhw[pI]+(ohw[pI]-zhw[pI])*e2,
+              m2=2*u2*(1-u2)*hw2*s2;
+          x=CX+(ax-CX)*u2+pvx*m2;
+          y=CY+(ay-CY)*u2+pvy*m2;
+        }
+      }
       if(!green){var rx=x*c-y*s;y=x*s+y*c;x=rx;}
       if(x<x0||x>x1||y<y0||y>y1)continue;
-      var a=(reduce?0.82:(0.55+0.45*(0.5+0.5*Math.sin(t*1.1+ph[n]))))*boost;
+      var a=(reduce?0.82:(0.55+0.45*(0.5+0.5*Math.sin(t*1.1+ph[n]))))*boost*be;
       ctx.globalAlpha=a;
       var spr=(green?GREEN:PINK)[sp[n]],kk=fs[n]/FS,w=spr.width*kk,h=spr.height*kk;
       ctx.drawImage(spr,x-w/2,y-h/2,w,h);
     }
+
+    /* live zoom readout (only touches the DOM when the value changes) */
+    var pct=Math.round(z/base*100)+"%";
+    if(zoomPct.textContent!==pct)zoomPct.textContent=pct;
+
+    /* adaptive quality: shed particles if frames stay slow, restore when fast */
+    if(motionOn){
+      if(gap>48){slowF++;fastF=0;}
+      else if(gap<=36){fastF++;slowF=0;}
+      else{slowF=0;fastF=0;}
+      if(slowF>80&&qStep===1){qStep=2;slowF=0;}
+      else if(fastF>600&&qStep===2){qStep=1;fastF=0;}
+    }
     requestAnimationFrame(frame);
   }
-  document.addEventListener("visibilitychange",function(){if(!document.hidden){frame.lastTime=0;requestAnimationFrame(frame);}});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden){frame.lastTime=0;needRedraw=true;requestAnimationFrame(frame);}});
   requestAnimationFrame(frame);
 
-  window.__tulip={
-    refresh:function(){resize();frame.lastTime=0;}
+  /* =====================================================================
+   * CONTROLS — mirrors the mosaic control bar & customize drawer
+   * ===================================================================== */
+  function easeBack(x){var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}
+  function playBloom(){
+    if(reduce){openStart=-1;needRedraw=true;return;}
+    openStart=(window.performance&&performance.now())||+new Date();
+    needRedraw=true;
+  }
+
+  /* bottom control bar */
+  document.getElementById("btn-lily-replay").addEventListener("click",playBloom);
+  document.getElementById("btn-lily-zoom-in").addEventListener("click",function(){zoomAt(W/2,H/2,1.35);});
+  document.getElementById("btn-lily-zoom-out").addEventListener("click",function(){zoomAt(W/2,H/2,1/1.35);});
+  zoomPct.addEventListener("click",function(){resize();});
+
+  /* customize drawer */
+  var lDrawer=document.getElementById("lily-drawer"),lDrawerOpen=false;
+  function setLDrawer(o){
+    lDrawerOpen=o;
+    lDrawer.style.opacity=o?"1":"0";
+    lDrawer.style.pointerEvents=o?"auto":"none";
+    lDrawer.style.transform=o?"translateY(0) scale(1)":"translateY(12px) scale(0.95)";
+  }
+  document.getElementById("btn-lily-customize").addEventListener("click",function(){setLDrawer(!lDrawerOpen);});
+  document.getElementById("btn-lily-close-drawer").addEventListener("click",function(){setLDrawer(false);});
+
+  /* glow slider */
+  var sGlow=document.getElementById("slider-lily-glow"),vGlow=document.getElementById("val-lily-glow");
+  sGlow.addEventListener("input",function(){
+    glowMul=parseFloat(sGlow.value);
+    vGlow.textContent=glowMul.toFixed(2);
+    needRedraw=true;
+  });
+
+  /* toggles */
+  function wireLilyToggle(id,fn){
+    var b=document.getElementById(id),tr=b.querySelector(".toggle-track");
+    b.addEventListener("click",function(){
+      var on=!tr.classList.contains("on");
+      tr.classList.toggle("on",on);
+      fn(on);
+    });
+  }
+  wireLilyToggle("toggle-lily-motion",function(on){motionOn=on;needRedraw=true;});
+  wireLilyToggle("toggle-lily-stars",function(on){starsOn=on;needRedraw=true;});
+  wireLilyToggle("toggle-lily-hint",function(on){hintOn=on;hintEl.style.display=on?"":"none";});
+
+  /* live language counters in the caption & drawer */
+  document.getElementById("lily-lang-count").textContent=LANGS.length;
+  document.getElementById("lily-drawer-count").textContent=LANGS.length;
+
+  window.__lily={
+    refresh:function(){resize();playBloom();frame.lastTime=0;}
   };
   })();
+  </script>
+
+  <!-- ===================================================================
+       UNLOCK GATE + BACKGROUND MUSIC CONTROLLER
+       =================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var SECRET = '0826';
+
+      var screenEl = document.getElementById('unlock-screen');
+      var cardEl = screenEl.querySelector('.unlock-card');
+      var dotsEl = document.getElementById('code-dots');
+      var msgEl = document.getElementById('unlock-msg');
+      var keypadEl = document.getElementById('keypad');
+
+      var audio = document.getElementById('bg-music');
+      var btnToggle = document.getElementById('btn-music-toggle');
+      var btnMute = document.getElementById('btn-music-mute');
+      var volSlider = document.getElementById('music-volume');
+      var iconPlay = btnToggle.querySelector('.icon-play');
+      var iconEq = btnToggle.querySelector('.icon-eq');
+      var iconVol = btnMute.querySelector('.icon-vol');
+      var iconMuted = btnMute.querySelector('.icon-muted');
+      var popoverEl = document.getElementById('music-popover');
+      var noteBtns = document.querySelectorAll('[data-music-toggle]');
+      var popOpen = false;
+      var suppressDocClose = false;
+
+      var entered = '';
+      var unlocked = false;
+
+      /* ---------------- tiny toast (shares the site's toast element) ------- */
+      var toastEl = document.getElementById('toast-msg');
+      function toast(text) {
+        toastEl.textContent = text;
+        toastEl.style.opacity = '1';
+        toastEl.style.transform = 'translate(-50%, 0)';
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () {
+          toastEl.style.opacity = '0';
+          toastEl.style.transform = 'translate(-50%, -8px)';
+        }, 2800);
+      }
+
+      /* ---------------- unlock gate ---------------------------------------- */
+      function renderDots() {
+        var ds = dotsEl.querySelectorAll('.code-dot');
+        for (var i = 0; i < ds.length; i++) {
+          ds[i].classList.toggle('filled', i < entered.length);
+        }
+      }
+
+      function reject() {
+        dotsEl.classList.add('error');
+        cardEl.classList.add('shake');
+        msgEl.textContent = 'wrong code — try again';
+        setTimeout(function () {
+          dotsEl.classList.remove('error');
+          cardEl.classList.remove('shake');
+        }, 550);
+        setTimeout(function () {
+          if (unlocked) return;
+          entered = '';
+          renderDots();
+          msgEl.textContent = '';
+        }, 950);
+      }
+
+      function trySubmit() {
+        if (entered === SECRET) doUnlock();
+        else reject();
+      }
+
+      function press(k) {
+        if (unlocked) return;
+        if (k === 'del') {
+          entered = entered.slice(0, -1);
+          renderDots();
+          msgEl.textContent = '';
+          return;
+        }
+        if (k === 'ok') {
+          if (entered.length) trySubmit();
+          return;
+        }
+        if (entered.length >= 4) return;
+        entered += k;
+        renderDots();
+        msgEl.textContent = '';
+        if (entered.length === 4) setTimeout(trySubmit, 200);
+      }
+
+      keypadEl.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('button[data-key]') : null;
+        if (btn) press(btn.getAttribute('data-key'));
+      });
+
+      /* physical keyboard (desktop) */
+      document.addEventListener('keydown', function (e) {
+        if (unlocked) return;
+        if (e.key >= '0' && e.key <= '9' && e.key.length === 1) {
+          press(e.key);
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          press('del');
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          press('ok');
+        }
+      });
+
+      function doUnlock() {
+        unlocked = true;
+        screenEl.classList.add('unlocked');
+        document.body.classList.add('unlocked');
+        msgEl.textContent = '';
+        setTimeout(function () { screenEl.style.display = 'none'; }, 750);
+        startMusic();
+        toast('unlocked · the song is on ♪');
+      }
+
+      /* ---------------- music controller ----------------------------------- */
+      function setPopover(open) {
+        popOpen = open;
+        popoverEl.classList.toggle('open', open);
+        document.body.classList.toggle('music-pop', open);
+        for (var i = 0; i < noteBtns.length; i++) {
+          noteBtns[i].setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (open) {
+          /* only one panel at a time: close any open customize drawer
+             (suppress the document handler so these synthetic clicks don't
+             immediately close the popover we just opened) */
+          suppressDocClose = true;
+          var cd = document.getElementById('btn-close-drawer');
+          var ld = document.getElementById('btn-lily-close-drawer');
+          if (cd) cd.click();
+          if (ld) ld.click();
+          suppressDocClose = false;
+        }
+      }
+
+      for (var nb = 0; nb < noteBtns.length; nb++) {
+        noteBtns[nb].addEventListener('click', function (e) {
+          e.stopPropagation();
+          setPopover(!popOpen);
+        });
+      }
+      popoverEl.addEventListener('click', function (e) { e.stopPropagation(); });
+      document.addEventListener('click', function (e) {
+        if (!popOpen || suppressDocClose) return;
+        if (e.target.closest && e.target.closest('#music-popover, [data-music-toggle]')) return;
+        setPopover(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && popOpen) setPopover(false);
+      });
+      /* opening a customize drawer closes the music popover */
+      ['btn-customize', 'btn-lily-customize'].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) b.addEventListener('click', function () { if (popOpen) setPopover(false); });
+      });
+
+      function syncToggleUI(playing) {
+        btnToggle.classList.toggle('playing', playing);
+        iconPlay.classList.toggle('hidden', playing);
+        iconEq.classList.toggle('hidden', !playing);
+        btnToggle.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+        btnToggle.title = playing ? 'Pause' : 'Play';
+        for (var i = 0; i < noteBtns.length; i++) noteBtns[i].classList.toggle('playing', playing);
+      }
+
+      function syncMuteUI() {
+        var muted = audio.muted || audio.volume === 0;
+        iconVol.classList.toggle('hidden', muted);
+        iconMuted.classList.toggle('hidden', !muted);
+        btnMute.setAttribute('aria-label', muted ? 'Unmute music' : 'Mute music');
+      }
+
+      function startMusic() {
+        /* set volume from the slider (persisted below) */
+        var v = parseFloat(volSlider.value);
+        if (!isNaN(v)) audio.volume = v;
+        var p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {
+            /* autoplay blocked by the browser: start on the very next interaction */
+            var once = function () {
+              audio.play().catch(function () {});
+              document.removeEventListener('pointerdown', once);
+              document.removeEventListener('keydown', once);
+            };
+            document.addEventListener('pointerdown', once);
+            document.addEventListener('keydown', once);
+          });
+        }
+      }
+
+      audio.addEventListener('play', function () { syncToggleUI(true); });
+      audio.addEventListener('pause', function () { syncToggleUI(false); });
+      audio.addEventListener('volumechange', function () {
+        syncMuteUI();
+        try { localStorage.setItem('ruhi-music-vol', String(audio.volume)); } catch (err) {}
+      });
+
+      btnToggle.addEventListener('click', function () {
+        if (audio.paused) audio.play().catch(function () {});
+        else audio.pause();
+      });
+
+      btnMute.addEventListener('click', function () {
+        if (audio.muted || audio.volume === 0) {
+          audio.muted = false;
+          if (audio.volume === 0) {
+            var restored = parseFloat(volSlider.value);
+            audio.volume = isNaN(restored) ? 0.7 : restored;
+            if (audio.volume === 0) { audio.volume = 0.7; volSlider.value = '0.7'; }
+          }
+        } else {
+          audio.muted = true;
+        }
+        syncMuteUI();
+      });
+
+      volSlider.addEventListener('input', function () {
+        var v = parseFloat(volSlider.value);
+        audio.volume = v;
+        if (v > 0 && audio.muted) audio.muted = false;
+        syncMuteUI();
+      });
+
+      /* restore last volume (and start in a sane state) */
+      try {
+        var saved = localStorage.getItem('ruhi-music-vol');
+        if (saved !== null && !isNaN(parseFloat(saved))) {
+          volSlider.value = saved;
+          audio.volume = Math.max(0, Math.min(1, parseFloat(saved)));
+        } else {
+          audio.volume = parseFloat(volSlider.value);
+        }
+      } catch (err) {
+        audio.volume = parseFloat(volSlider.value);
+      }
+      syncToggleUI(false);
+      syncMuteUI();
+      renderDots();
+    })();
   </script>
 </body>
 </html>
